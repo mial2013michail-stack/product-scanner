@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Сканер товаров — приложение для магазина · Android и Windows</title>
+<meta name="description" content="Нативное приложение для магазина: сканирование QR и штрихкодов, разбор GS1, карточка товара и партии, история, импорт ассортимента. Работает офлайн на Android и Windows." />
+<meta name="theme-color" content="#F6F8F7" />
+<meta property="og:title" content="Сканер товаров — Android и Windows" />
+<meta property="og:description" content="Сканирование GS1, карточка товара и партии, история, импорт Excel/CSV. Локально, без сервера." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Сканер товаров">
+      <span class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0A0F0C"/>
+          <path d="M9.4 12.4V10a.6.6 0 0 1 .6-.6h2.4M20 9.4h2.4a.6.6 0 0 1 .6.6v2.4M22.6 19.6V22a.6.6 0 0 1-.6.6h-2.4M12 22.6H9.6a.6.6 0 0 1-.6-.6v-2.4"
+                fill="none" stroke="#00E27A" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M12.6 12.8v6.4M16 12.2v7.6M19.4 12.8v6.4" stroke="#EAF6EF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="brand.name">Сканер товаров</span>
+        <span class="brand-sub" data-i18n="brand.sub">store scanner</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Навигация">
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#screens" data-i18n="nav.screens">Экраны</a>
+      <a href="#download" data-i18n="nav.download">Скачать</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Язык / Language">
+        <button type="button" data-lang="ru" class="is-active">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.cta">Скачать</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Версия 1.0.0 · Android и Windows</span></p>
+        <h1 data-i18n-html="hero.title">Сканер товаров<br><span class="accent">для магазина</span></h1>
+        <p class="lead" data-i18n="hero.lead">Один код — вся информация: наименование, партия, срок годности и история сканирований. Приложение работает локально, без сервера и подписки.</p>
+
+        <div class="download-row">
+          <a class="btn btn-primary btn-lg" href="downloads/product_scanner-1.0.0-android.apk" download>
+            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 1.8v3M9.6 3.2 11 5.4M14.4 3.2 13 5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="11" r=".9" fill="currentColor"/><circle cx="14" cy="11" r=".9" fill="currentColor"/></svg>
+            <span class="btn-label" data-i18n="hero.android">Android · APK</span>
+            <span class="btn-meta">79,4 МБ</span>
+          </a>
+          <a class="btn btn-dark btn-lg" href="downloads/product_scanner-1.0.0-windows-x64.zip" download>
+            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3.5 5.6 11 4.6v6.9H3.5zM12.4 4.4 20.5 3.3v8.2h-8.1zM3.5 12.9H11v6.9l-7.5-1zM12.4 12.9h8.1v8.2l-8.1-1.1z" fill="currentColor"/></svg>
+            <span class="btn-label" data-i18n="hero.windows">Windows · x64</span>
+            <span class="btn-meta">14,2 МБ</span>
+          </a>
+        </div>
+
+        <ul class="hero-facts">
+          <li><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.fact1">Работает офлайн</span></li>
+          <li><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.fact2">Без регистрации</span></li>
+          <li><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.fact3">Данные на устройстве</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="tech-panel">
+          <div class="panel-tag"><span class="live"></span><span data-i18n="hero.panelTag">GS1 · Digital Link</span></div>
+
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="appbar">
+                <span class="appbar-title" data-i18n="mock.scanTitle">Сканер</span>
+                <span class="appbar-pill">GS1</span>
+              </div>
+              <div class="viewfinder">
+                <span class="corner tl"></span><span class="corner tr"></span>
+                <span class="corner bl"></span><span class="corner br"></span>
+                <span class="scanline"></span>
+                <span class="vf-hint" data-i18n="mock.scanHint">Наведите камеру на код</span>
+              </div>
+              <div class="mock-actions">
+                <span class="mock-btn primary" data-i18n="mock.paste">Вставить из буфера</span>
+                <span class="mock-btn" data-i18n="mock.image">Загрузить изображение</span>
+              </div>
+              <div class="mock-tabs">
+                <span class="is-active"></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card" aria-hidden="true">
+            <div class="fc-top"><span class="fc-dot"></span><span data-i18n="mock.found">GS1 · найдено</span></div>
+            <div class="fc-name" data-i18n="mock.resultName">Молоко 3,2%</div>
+            <div class="fc-meta">(01)…2258 · LOT-42</div>
+            <div class="fc-badge" data-i18n="mock.resultBadge">годен до 01.12.2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><b>48</b><span data-i18n="stats.demo">товаров в демо-каталоге</span></div>
+        <div class="stat"><b>5</b><span data-i18n="stats.gs1">AI GS1: 01 · 10 · 11 · 17 · 21</span></div>
+        <div class="stat"><b>2</b><span data-i18n="stats.platforms">платформы: Android и Windows</span></div>
+        <div class="stat"><b>0</b><span data-i18n="stats.servers">серверов и подписок</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker" data-i18n="features.kicker">Возможности</p>
+        <h2 data-i18n="features.title">Всё для полки, а не для отчёта</h2>
+        <p class="section-lead" data-i18n="features.lead">Сканирование, карточка конкретной единицы товара, история и импорт ассортимента — в одном приложении, которое не зависит от интернета.</p>
+      </div>
+
+      <div class="features">
+        <article class="card reveal">
+          <div class="ico-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 9v6M11 8v8M14 9v6M17 10v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3 data-i18n="f1.title">GS1 и Digital Link</h3>
+          <p data-i18n="f1.desc">Разбор AI 01, 10, 11, 17, 21 в любом виде: element string, скобочный формат (01)…, ссылки id.gs1.org. Партия и срок подставляются в карточку автоматически.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.2" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 6v12c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 12c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></div>
+          <h3 data-i18n="f2.title">Локальная база SQLite</h3>
+          <p data-i18n="f2.desc">Каталог, партии и история лежат на устройстве. Никаких аккаунтов, облаков и задержек: карточка открывается мгновенно даже без сети.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3 data-i18n="f3.title">История сканирований</h3>
+          <p data-i18n="f3.desc">Каждый скан сохраняется: код, товар, партия, время и статус срока. Историю можно листать, искать по названию и коду, очищать по фильтру.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13 3.5v6h6M9 14h6M9 17.2h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3 data-i18n="f4.title">Импорт Excel и CSV</h3>
+          <p data-i18n="f4.desc">Столбцы сопоставляются автоматически: штрихкод, наименование, бренд, партия, срок годности. Существующие карточки обновляются, а не дублируются.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8.6 11h4.8M11 8.6v4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3 data-i18n="f5.title">Доиск в открытых базах</h3>
+          <p data-i18n="f5.desc">Если товара нет в каталоге, приложение ищет его в Open Food Facts и UPCitemdb: название, бренд, состав, фото и пищевая ценность.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M12 3.6c2.4 2.3 3.6 5.1 3.6 8.4s-1.2 6.1-3.6 8.4c-2.4-2.3-3.6-5.1-3.6-8.4S9.6 5.9 12 3.6z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3 data-i18n="f6.title">Русский и английский</h3>
+          <p data-i18n="f6.desc">Интерфейс на русском по умолчанию, английский включается в настройках. Навигация адаптивная: нижняя панель на телефоне, боковой рейл на компьютере.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="section section-alt" id="screens">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker" data-i18n="screens.kicker">Экраны</p>
+        <h2 data-i18n="screens.title">Три экрана, которые делают работу</h2>
+        <p class="section-lead" data-i18n="screens.lead">Карточка товара и карточка единицы — это разные вещи. Приложение показывает и то, и другое: что за товар и какая именно упаковка в руках.</p>
+      </div>
+
+      <div class="screens">
+        <figure class="screen-card reveal">
+          <div class="device">
+            <div class="screen">
+              <div class="mini-bar"><span class="mini-dot"></span><span class="mini-bar-title" data-i18n="mock.cardTitle">Карточка</span></div>
+              <div class="mini-product">
+                <div class="mini-thumb">М</div>
+                <div>
+                  <div class="mini-name" data-i18n="mock.cardName">Молоко 3,2%</div>
+                  <div class="mini-sub" data-i18n="mock.cardSub">Простоквашино · 930 мл</div>
+                </div>
+              </div>
+              <div class="mini-chips">
+                <span class="mini-chip is-on" data-i18n="mock.chipFresh">В наличии</span>
+                <span class="mini-chip">GTIN 0460…</span>
+              </div>
+              <div class="mini-rows">
+                <div class="mini-row"><span data-i18n="mock.rowLot">Партия</span><b>LOT-42</b></div>
+                <div class="mini-row"><span data-i18n="mock.rowSerial">Серийный</span><b>SN-000123</b></div>
+                <div class="mini-row"><span data-i18n="mock.rowExp">Годен до</span><b class="warn">01.12.2026</b></div>
+                <div class="mini-row"><span data-i18n="mock.rowCountry">Страна</span><b data-i18n="mock.rowCountryVal">Россия</b></div>
+                <div class="mini-row"><span data-i18n="mock.rowCategory">Категория</span><b data-i18n="mock.rowCategoryVal">Молочные</b></div>
+                <div class="mini-row"><span data-i18n="mock.rowScanned">Сканов</span><b>3</b></div>
+              </div>
+              <div class="mini-actions">
+                <span class="mini-btn primary" data-i18n="mock.btnAgain">Сканировать ещё</span>
+                <span class="mini-btn" data-i18n="mock.btnHistory">В историю</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <b data-i18n="s1.title">Товар и единица</b>
+            <span data-i18n="s1.desc">Срок, партия и серийный номер — из самого кода.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card reveal">
+          <div class="device">
+            <div class="screen">
+              <div class="mini-bar"><span class="mini-dot"></span><span class="mini-bar-title" data-i18n="mock.historyTitle">История</span><span class="mini-count">128</span></div>
+              <div class="mini-search" data-i18n="mock.search">Поиск по названию или коду</div>
+              <div class="mini-list">
+                <div class="mini-item"><span class="mini-ico ok"></span><div><b data-i18n="mock.h1">Молоко 3,2%</b><i>460…2258 · 14:32</i></div></div>
+                <div class="mini-item"><span class="mini-ico warn"></span><div><b data-i18n="mock.h2">Йогурт Activia</b><i>460…0055 · 14:29</i></div></div>
+                <div class="mini-item"><span class="mini-ico bad"></span><div><b data-i18n="mock.h3">Хлеб «Бородинский»</b><i>460…0002 · 14:21</i></div></div>
+                <div class="mini-item"><span class="mini-ico ok"></span><div><b data-i18n="mock.h4">Кофе Jardin</b><i>460…0147 · 13:58</i></div></div>
+                <div class="mini-item"><span class="mini-ico ok"></span><div><b data-i18n="mock.h5">Шоколад Alpen Gold</b><i>460…0154 · 13:40</i></div></div>
+                <div class="mini-item"><span class="mini-ico ok"></span><div><b data-i18n="mock.h6">Сыр «Российский»</b><i>460…0321 · 13:22</i></div></div>
+                <div class="mini-item"><span class="mini-ico warn"></span><div><b data-i18n="mock.h7">Вода BonAqua</b><i>460…0284 · 13:05</i></div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <b data-i18n="s2.title">История под рукой</b>
+            <span data-i18n="s2.desc">Цветная метка сразу показывает срок годности.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card reveal">
+          <div class="device">
+            <div class="screen">
+              <div class="mini-bar"><span class="mini-dot"></span><span class="mini-bar-title" data-i18n="mock.importTitle">Импорт</span></div>
+              <div class="mini-file"><span class="mini-file-ico"></span><div><b>assortment.xlsx</b><i data-i18n="mock.fileMeta">248 строк · 12 столбцов</i></div></div>
+              <div class="mini-map">
+                <div class="mini-map-row"><span data-i18n="mock.mapBarcode">Штрихкод</span><b>EAN / GTIN</b></div>
+                <div class="mini-map-row"><span data-i18n="mock.mapName">Наименование</span><b data-i18n="mock.mapNameVal">Товар</b></div>
+                <div class="mini-map-row"><span data-i18n="mock.mapBrand">Бренд</span><b data-i18n="mock.mapBrandVal">Бренд</b></div>
+                <div class="mini-map-row"><span data-i18n="mock.mapLot">Партия</span><b data-i18n="mock.mapLotVal">Партия</b></div>
+                <div class="mini-map-row"><span data-i18n="mock.mapExp">Срок годности</span><b data-i18n="mock.mapExpVal">Дата</b></div>
+              </div>
+              <div class="mini-progress"><span style="width:68%"></span></div>
+              <div class="mini-stats">
+                <div><b class="ok">+48</b><span data-i18n="mock.stAdd">добавлено</span></div>
+                <div><b class="warn">~12</b><span data-i18n="mock.stUpd">обновлено</span></div>
+                <div><b>0</b><span data-i18n="mock.stSkip">пропущено</span></div>
+              </div>
+              <div class="mini-actions">
+                <span class="mini-btn primary" data-i18n="mock.btnImport">Импортировать</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <b data-i18n="s3.title">Импорт без ручной работы</b>
+            <span data-i18n="s3.desc">Столбцы подставляются сами, дубликаты обновляются.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="dl-panel reveal">
+        <div class="section-head on-dark">
+          <p class="kicker" data-i18n="dl.kicker">Загрузка</p>
+          <h2 data-i18n="dl.title">Скачайте под свою платформу</h2>
+          <p class="section-lead" data-i18n="dl.lead">Обе версии собраны из одного кода и имеют одинаковый набор функций. База данных создаётся при первом запуске.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card">
+            <div class="dl-head">
+              <span class="dl-ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.8v3M9.6 3.2 11 5.4M14.4 3.2 13 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="11" r=".85" fill="currentColor"/><circle cx="14" cy="11" r=".85" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="dl.android">Android</h3>
+                <p data-i18n="dl.androidReq">Android 7.0 и новее · APK · 79,4 МБ</p>
+              </div>
+            </div>
+            <a class="btn btn-primary btn-block" href="downloads/product_scanner-1.0.0-android.apk" download>
+              <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18.5v1.2h14v-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="dl.androidBtn">Скачать APK</span>
+            </a>
+            <ol class="steps">
+              <li data-i18n="dl.a1">Скачайте файл на телефон.</li>
+              <li data-i18n="dl.a2">Разрешите установку из этого источника.</li>
+              <li data-i18n="dl.a3">Откройте приложение и отсканируйте код.</li>
+            </ol>
+            <div class="sha">
+              <span class="sha-label">SHA-256</span>
+              <code data-sha="5673CBE0AC4703565BC34F442FBCE11BC1099A01B0468F078BCDDD8D80165D2B">5673CBE0…80165D2B</code>
+              <button type="button" class="sha-copy" data-copy aria-label="Скопировать SHA-256">⧉</button>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-head">
+              <span class="dl-ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.6 11 4.6v6.9H3.5zM12.4 4.4 20.5 3.3v8.2h-8.1zM3.5 12.9H11v6.9l-7.5-1zM12.4 12.9h8.1v8.2l-8.1-1.1z" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="dl.windows">Windows</h3>
+                <p data-i18n="dl.windowsReq">Windows 10/11 · x64 · ZIP · 14,2 МБ</p>
+              </div>
+            </div>
+            <a class="btn btn-primary btn-block" href="downloads/product_scanner-1.0.0-windows-x64.zip" download>
+              <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18.5v1.2h14v-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="dl.windowsBtn">Скачать ZIP</span>
+            </a>
+            <ol class="steps">
+              <li data-i18n="dl.w1">Распакуйте архив в любую папку.</li>
+              <li data-i18n="dl.w2">Запустите product_scanner.exe.</li>
+              <li data-i18n="dl.w3">Если появится SmartScreen — «Подробнее» → «Выполнить всё равно».</li>
+            </ol>
+            <div class="sha">
+              <span class="sha-label">SHA-256</span>
+              <code data-sha="540F2F1A085B36EFCA2E23CC69A5A8CB39DD2B742D1E04562247B14D2D518F8B">540F2F1A…2D518F8B</code>
+              <button type="button" class="sha-copy" data-copy aria-label="Скопировать SHA-256">⧉</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="dl-note" data-i18n="dl.note">Файлы раздаются как есть, без установщика и телеметрии. На Windows камера не используется: код можно вставить из буфера или загрузить изображение.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-head reveal">
+        <p class="kicker" data-i18n="faq.kicker">Вопросы</p>
+        <h2 data-i18n="faq.title">Коротко о главном</h2>
+      </div>
+
+      <div class="faq">
+        <details class="reveal" open>
+          <summary data-i18n="q1.q">Нужен ли интернет?</summary>
+          <p data-i18n="q1.a">Нет. Сканирование, карточки, история и импорт работают полностью офлайн. Сеть нужна только для доиска товара в открытых базах и загрузки фотографий.</p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q2.q">Почему Windows предупреждает о неизвестном издателе?</summary>
+          <p data-i18n="q2.a">Исполняемый файл не подписан платным сертификатом. SmartScreen показывает стандартное предупреждение: «Подробнее» → «Выполнить всё равно». SHA-256 обоих файлов опубликован выше — можно сверить.</p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q3.q">Где хранятся данные?</summary>
+          <p data-i18n="q3.a">В локальной базе SQLite. На Android — в приватной папке приложения, на Windows — в %APPDATA%\com.store\product_scanner\product_scanner.db. Резервная копия — это копия одного файла.</p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q4.q">Как быстро наполнить каталог?</summary>
+          <p data-i18n="q4.a">Два пути: «Настройки → Демо-каталог» загрузит 48 товаров с партиями и сроками, либо импортируйте свой Excel/CSV с колонками «Штрихкод», «Наименование», «Партия», «Срок годности».</p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q5.q">Код не читается камерой — что делать?</summary>
+          <p data-i18n="q5.a">На телефоне: протрите объектив, включите свет, держите камеру в 15–20 см и не наклоняйте. На компьютере камеры нет — используйте «Вставить из буфера» или «Загрузить изображение».</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0A0F0C"/>
+          <path d="M9.4 12.4V10a.6.6 0 0 1 .6-.6h2.4M20 9.4h2.4a.6.6 0 0 1 .6.6v2.4M22.6 19.6V22a.6.6 0 0 1-.6.6h-2.4M12 22.6H9.6a.6.6 0 0 1-.6-.6v-2.4" fill="none" stroke="#00E27A" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M12.6 12.8v6.4M16 12.2v7.6M19.4 12.8v6.4" stroke="#EAF6EF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <b data-i18n="brand.name">Сканер товаров</b>
+        <span data-i18n="footer.tagline">Локальное приложение для магазина. Без серверов, аккаунтов и подписок.</span>
+      </div>
+    </div>
+    <nav class="footer-links">
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#screens" data-i18n="nav.screens">Экраны</a>
+      <a href="#download" data-i18n="nav.download">Скачать</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+    </nav>
+    <p class="footer-copy"><span data-i18n="footer.rights">© 2026 Сканер товаров</span> · <span data-i18n="footer.version">версия 1.0.0</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
