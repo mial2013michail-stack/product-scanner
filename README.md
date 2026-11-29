@@ -1,6 +1,6 @@
 # Сайт «Сканер товаров»
 
-**Онлайн:** https://mial2013michail-stack.github.io/product-scanner/
+**Онлайн:** https://mial2013michail-stack.github.io/
 
 Статический лендинг с загрузкой обеих сборок. Никаких зависимостей, сборки и CDN — открывается как файл или раздаётся любым веб-сервером.
 
@@ -32,7 +32,10 @@ python -m http.server 8080
 
 ## Как опубликовать
 
-Сейчас сайт уже опубликован через **GitHub Pages**: репозиторий `mial2013michail-stack/product-scanner`, ветка `main`, источник Pages — `/`. После `git push` страница пересобирается автоматически (~1 минута).
+Сейчас сайт опубликован через **GitHub Pages** в двух адресах:
+основной — `mial2013michail-stack.github.io` (репозиторий `mial2013michail-stack/mial2013michail-stack.github.io`),
+зеркало — `/product-scanner/` (репозиторий `mial2013michail-stack/product-scanner`).
+Оба из ветки `main`, источник Pages — `/`. После `git push` страница пересобирается автоматически (~1 минута).
 
 Папка самодостаточна — подойдёт и любой другой хостинг статики:
 
